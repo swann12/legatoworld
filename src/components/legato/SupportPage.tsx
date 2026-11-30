@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { StandardLayout, PageTitle, PrimaryButton, OutlineButton, Row, SectionLabel } from "./ds";
 import { useLegato } from "@/lib/legato-state";
 import { useActiveSpace } from "@/lib/use-active-space";
@@ -45,7 +45,7 @@ export function SupportPage() {
       {section.rows.map((a, i) => <Row key={a.title} title={a.title} subtitle={a.meta} to={a.to} last={i === section.rows.length - 1} />)}
     </section>)}
     {/* Existing pages remain accessible, without promoting breathing or a second card. */}
-    <details className="lg-support-extras"><summary>Autres pages</summary><Row title="Écrire" subtitle="Journal et lettres" to="/care/journal" /><Row title="Lire, écouter, voir" to="/care/resources" /><Row title="Les sons" to="/care/sons" /><Row title="Prendre soin de vous" subtitle="Respirer, se poser" to="/care/respirer" /><Row title="Parler à quelqu'un" to="/care/parler" /><Row title="Trouver un professionnel" to="/care/help" last /></details>
+    <details className="lg-support-extras"><summary><ChevronRight className="size-[13px] shrink-0" strokeWidth={1.3} />Autres pages</summary><Row title="Écrire" subtitle="Journal et lettres" to="/care/journal" /><Row title="Lire, écouter, voir" to="/care/resources" /><Row title="Les sons" to="/care/sons" /><Row title="Prendre soin de vous" subtitle="Respirer, se poser" to="/care/respirer" /><Row title="Parler à quelqu'un" to="/care/parler" /><Row title="Trouver un professionnel" to="/care/help" last /></details>
     <Link to="/presence" className="lg-today-presence"><span>Une question ? Écrivez à Présence…</span><span><ArrowRight size={16} strokeWidth={1.3} /></span></Link>
     {plan.monthly && <section className="lg-support-monthly"><h2>Faire le point sur ce mois</h2><p>Trois questions, si vous le souhaitez.</p><OutlineButton to="/care/point">Commencer</OutlineButton></section>}
   </StandardLayout>;

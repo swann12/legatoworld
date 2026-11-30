@@ -38,9 +38,9 @@ function Vault() {
       <input ref={input} type="file" accept="image/*,application/pdf" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
 
       {missing && (
-        <Block space="today" className="mt-8" label="Il manque" title={missing.title}>
-          <p className="-mt-3 mb-5 text-[14px]" style={{ color: "var(--lg-sub-ink, var(--lg-deep))", opacity: 0.8 }}>{missing.why}</p>
-          <PrimaryButton space="today" onClick={() => pick(missing.cat, missing.name)}>Ajouter ce document</PrimaryButton>
+        <Block space="practical" className="mt-8" label="Il manque" title={missing.title}>
+          <p className="-mt-3 mb-5 text-[14px]" style={{ color: "var(--sp-block-ink)", opacity: 0.85 }}>{missing.why}</p>
+          <PrimaryButton space="practical" onClick={() => pick(missing.cat, missing.name)}>Ajouter ce document</PrimaryButton>
         </Block>
       )}
 

@@ -1,5 +1,5 @@
 - New screens use `src/components/legato/ds/` and its Standard/Question/Experience layouts; `space` maps to `.lg-space-*` variables in styles.css, never page colors. Why: central, themable space palettes.
-- Global nav is `ds/BottomNav`, with labels/visibility from `space-navigation` and independent nav tokens. Why: page and journey palettes must never recolor navigation.
+- Global nav is `ds/BottomNav`, with labels/visibility from `space-navigation`; its colors come from per-tab `--lg-nav-*` tokens in the final charte block of styles.css. Why: user's tab color charter supersedes the always-green nav.
 - BottomNav uses explicit tab selection independent of ancestor Link matching, preloads its destinations and opens the active memory space; the painted overview stays reachable from that space. Why: one selected tab and direct access without removing parcels.
 - Opening and Welcome share `waitForLegatoFonts`; supplied fonts are served locally and preloaded in the root head. Why: visible entry text must not switch fonts after appearing.
 - JourneyTheme applies space-kind palette overrides to DS tokens; emergency screens retain their separate colors. Why: explicit DS descendants must not reset the active journey palette.

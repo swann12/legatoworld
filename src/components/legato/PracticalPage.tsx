@@ -23,7 +23,7 @@ export function PracticalPage() {
       {plan.next.length > 0 && <><SectionLabel className="mt-6" accent>Ensuite</SectionLabel><ol>{plan.next.map((r, i) => <li key={r.title}><Row n={i + 2} title={r.title} subtitle={r.meta} to={r.to} last={i === plan.next.length - 1} /></li>)}</ol></>}
       <Link to="/practical/bloque" className="lg-today-blocked lg-practical-blocked"><span className="lg-today-help-icon"><HelpCircle size={18} strokeWidth={1.5} /></span><span className="flex-1 min-w-0"><span className="lg-row-title block">Je suis bloqué</span><span className="lg-row-sub block">mot de passe, argent bloqué, papier introuvable : la solution pas à pas</span></span><ChevronRight size={14} /></Link>
       {plan.link && <div className="pt-4"><TextLink to={plan.link.to}>{plan.link.title} →</TextLink></div>}
-      <details className="lg-support-extras"><summary>Autres pages</summary><Row title="Mes documents" to="/practical/vault" /><Row title="Un courrier à comprendre ?" to="/practical/letter" /><Row title="Mon avancement" to="/practical/progress" /><Row title="Toutes les démarches" to="/practical/tasks" last /></details>
+      <details className="lg-support-extras"><summary><ChevronRight className="size-[13px] shrink-0" strokeWidth={1.3} />Autres pages</summary><Row title="Mes documents" to="/practical/vault" /><Row title="Un courrier à comprendre ?" to="/practical/letter" /><Row title="Mon avancement" to="/practical/progress" /><Row title="Toutes les démarches" to="/practical/tasks" last /></details>
     </> : <div aria-busy="true" />}
   </StandardLayout>;
 }

@@ -36,3 +36,16 @@
 .gd-date-number strong{display:block;font-family:var(--lg-serif);font-size:34px;font-weight:400}
 .gd-date-number span{font-family:var(--lg-mono);font-size:11px}
 @media(max-width:350px){.gd-tabs{gap:4px}.gd-tabs a{font-size:12px}.gd-spread .gd-page{padding:10px}.gd-page .gd-quote{font-size:14px}}
+
+/* Mémoire : encart « Dernier souvenir » et rubriques (refonte) */
+.garden-d5 .gd-card{margin-top:24px;padding:22px;background:var(--lg-blush);color:var(--lg-bordeaux);overflow:hidden}
+.garden-d5 .gd-card-link{display:block}
+.garden-d5 .gd-card-thumb{width:48px;height:48px;flex-shrink:0;border-radius:50%;object-fit:cover}
+.garden-d5 .gd-card-label{font-family:var(--lg-serif);font-style:italic;font-size:17px;margin-bottom:10px}
+.garden-d5 .gd-card-voice{display:flex;align-items:center;gap:14px}
+.garden-d5 .gd-card-play{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:50%;background:var(--lg-bordeaux);color:var(--lg-blush)}
+.garden-d5 .gd-card-title{font-family:var(--lg-serif);font-size:25px;line-height:1.1;overflow-wrap:anywhere}
+.garden-d5 .gd-card-meta{font-size:13px;margin-top:4px}
+.garden-d5 .gd-card > a:last-child{margin-top:18px}
+.garden-d5 .gd-section{margin-top:52px;margin-bottom:2px}
+

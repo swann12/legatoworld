@@ -1,8 +1,8 @@
 import { Link,useNavigate } from '@tanstack/react-router';
 import { useEffect,useRef,useState,type ReactNode } from 'react';
-import { ArrowRight,ChevronRight,Mic,Square } from 'lucide-react';
+import { ArrowRight,ChevronRight,Mic,Square,Play,Quote } from 'lucide-react';
 import { toast } from 'sonner';
-import { StandardLayout,PageTitle,Lead,Row,PrimaryButton,TextLink,OutlineButton,Field,TextArea,Spec } from '@/components/legato/ds';
+import { StandardLayout,PageTitle,Lead,Row,PrimaryButton,TextLink,OutlineButton,Field,TextArea,Spec,SectionLabel } from '@/components/legato/ds';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { MemoryExtras } from '@/components/legato/MemoryUI';
@@ -24,16 +24,30 @@ const titleOf=(m:GardenMemory)=>m.title||m.body?.slice(0,70)||memoryKind(m);
 export function GardenHome(){
  const g=useGarden();const latest=g.memories[0];
  const {kind}=useActiveSpace();const animal=kind==='animal';
+ const count=g.memories.length;
+ const added=latest?new Date(latest.createdAt).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
+ const voice=!!latest&&!latest.imageDataUrl&&(latest.type==='voice'||!!latest.audioDataUrl);
  return <StandardLayout space="memory" title="Mémoire" activeTab="/care/garden" className="garden-d5">
   <PageTitle className="gd-title">Le jardin<br/> {g.person?.relation==='conjoint'?'de ':/^[aeiouyàâéèêh]/i.test(g.name)?"d'":"de "}<em>{g.person?.relation==='conjoint'?'mon amour':g.name}.</em></PageTitle>
-  <Lead className="gd-lead">{g.memories.length?`${g.memories.length} souvenirs · le dernier ajouté ${new Date(latest.createdAt).toLocaleDateString('fr-FR')}${latest.author?` par ${latest.author}`:''}.`:'Son jardin attend le premier souvenir.'}</Lead>
-  {latest&&<Link className="gd-latest" to="/care/garden/souvenirs/$id" params={{id:latest.id}} search={{type:undefined}}><Photo memory={latest}/><span><span className="gd-tag block">Dernier souvenir</span><span className="gd-name block mt-1">{titleOf(latest)}</span><span className="gd-sub block mt-1">{memoryKind(latest).toLowerCase()} · {memoryDate(latest)}</span></span><ChevronRight size={14}/></Link>}
-  <Row className="gd-row" n={1} icon="arrow" title="Tous ses souvenirs" subtitle="Photos, voix, lettres, lieux" to="/care/garden/souvenirs"/>
-  <Row className="gd-row" n={2} icon="arrow" title="Ajouter un souvenir" subtitle="Une photo, sa voix, une phrase, un lieu" to="/care/garden/ajouter"/>
-  <Row className="gd-row" n={3} icon="arrow" title="Son portrait" subtitle={animal?"Qui il était, ce qu'il aimait":"Qui elle était, ce qu'elle aimait"} to="/care/garden/portrait"/>
-  <Row className="gd-row" n={4} icon="arrow" title="Avec vos proches" subtitle={g.pending.length?`${g.pending.length} souvenirs à regarder`:'Les souvenirs de votre cercle'} to="/care/garden/proches"/>
-  <Row className="gd-row" n={5} icon="arrow" title={animal?"Un livre pour lui":"Un livre pour elle"} subtitle="Ses souvenirs, imprimés" to="/care/garden/livre"/>
-  <div className="gd-actions"><TextLink to="/care/garden/dates">Ses dates</TextLink><TextLink to="/care/rituels">{animal?"Un geste pour lui":"Un geste pour elle"}</TextLink></div>
+  <Lead className="gd-lead">{count?`${count} souvenir${count>1?'s':''}. Le dernier, ajouté${latest.author?` par ${latest.author}`:''} le ${added}.`:'Son jardin attend le premier souvenir.'}</Lead>
+  <section className="gd-card" aria-label="Dernier souvenir">
+   {latest?<Link className="gd-card-link" to="/care/garden/souvenirs/$id" params={{id:latest.id}} search={{type:undefined}}>
+    <span className="gd-card-label block">Dernier souvenir</span>
+    <span className="gd-card-voice">
+     {latest.imageDataUrl?<img src={latest.imageDataUrl} alt="" className="gd-card-thumb"/>:<span className="gd-card-play" aria-hidden>{voice?<Play size={16} fill="currentColor" strokeWidth={0}/>:<Quote size={16} strokeWidth={1.4}/>}</span>}
+     <span className="min-w-0"><span className="gd-card-title block">{titleOf(latest)}</span><span className="gd-card-meta block">{voice?`${memoryKind(latest)}${latest.durationSec?` · ${Math.floor(latest.durationSec/60)}:${String(Math.round(latest.durationSec%60)).padStart(2,'0')}`:''}`:`${memoryKind(latest)} · ${memoryDate(latest)}`}</span></span>
+    </span>
+   </Link>:<><span className="gd-card-label block">Son premier souvenir</span><span className="gd-card-title block">Une photo, sa voix, une phrase.</span></>}
+   <PrimaryButton to="/care/garden/ajouter" plus>Ajouter un souvenir</PrimaryButton>
+  </section>
+  <SectionLabel accent className="gd-section">Son jardin</SectionLabel>
+  <Row title="Tous ses souvenirs" subtitle={count?`${count} souvenir${count>1?'s':''} · photos, voix, lettres, lieux`:'Photos, voix, lettres, lieux'} to="/care/garden/souvenirs"/>
+  <Row title="Son portrait" subtitle={animal?"Qui il était, ce qu'il aimait":"Qui elle était, ce qu'elle aimait"} to="/care/garden/portrait"/>
+  <Row title="Avec vos proches" subtitle={g.pending.length?`${g.pending.length} souvenirs à regarder`:'Les souvenirs de votre cercle'} to="/care/garden/proches"/>
+  <Row title={animal?"Un livre pour lui":"Un livre pour elle"} subtitle="Ses souvenirs, imprimés" to="/care/garden/livre" last/>
+  <SectionLabel accent className="gd-section">{animal?'Pour lui':'Pour elle'}</SectionLabel>
+  <Row title="Ses dates" subtitle="Son anniversaire, les jours qui comptent" to="/care/garden/dates"/>
+  <Row title={animal?"Un geste pour lui":"Un geste pour elle"} subtitle={animal?"Une bougie, quelques mots":"Une bougie, une lanterne"} to="/care/rituels" last/>
   {g.error&&<p role="alert" className="gd-sub mt-4">{g.error}</p>}
   <MemoryExtras><TextLink to="/care/garden">Revenir aux parcelles</TextLink><div className="gd-actions"><TextLink to="/care/garden/depot">L’atelier de composition</TextLink><TextLink to="/care/garden/histoires">Ses histoires</TextLink><TextLink to="/care/garden/recettes">Ses recettes</TextLink><TextLink to="/home/ses-affaires">Ses affaires</TextLink></div></MemoryExtras>
  </StandardLayout>;

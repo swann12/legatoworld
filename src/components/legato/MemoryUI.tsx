@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Play, Pause } from "lucide-react";
+import { Play, Pause, ChevronRight } from "lucide-react";
 import { PrimaryButton, OutlineButton, Field, TextArea, TextLink } from "./ds";
 import { useSpaces } from "@/lib/spaces-store";
 import { useActiveSpaceId } from "@/lib/active-space";
@@ -18,7 +18,7 @@ export function useMemoryPerson() {
 }
 export function MemoryExtras({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  return <details className="lg-memory-extras" onToggle={e => setOpen(e.currentTarget.open)}><summary>Autres options</summary>{open && <div className="pt-5">{children}</div>}</details>;
+  return <details className="lg-memory-extras" onToggle={e => setOpen(e.currentTarget.open)}><summary><ChevronRight className="size-[13px] shrink-0" strokeWidth={1.3} />Autres options</summary>{open && <div className="pt-5">{children}</div>}</details>;
 }
 export function AddMemoryButton({ zone, children = "Ajouter un souvenir" }: { zone?: string; children?: ReactNode }) {
   return zone ? <Link to="/compose/$zone" params={{ zone }} className="lg-memory-cta"><span aria-hidden>＋</span>{children}</Link> : <PrimaryButton space="memory" plus to="/care/garden/depot">{children}</PrimaryButton>;

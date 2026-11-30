@@ -1340,8 +1340,8 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width:370px) { .lg-discovery-banner { flex-wrap:wrap; } .lg-welcome-links { gap:12px; } }
 
 /* Urgence (3114) : bordeaux et rose d'origine, même dans l'espace « questions ». */
-.lg-urgent-block { background:#7A2E2C; color:#EBC7C4; }
-.lg-urgent-call { background:#EBC7C4; color:#7A2E2C; }
+.lg-urgent-block { background:#45152F; color:#EBC7C4; }
+.lg-urgent-call { background:#EBC7C4; color:#45152F; }
 
 /* B114–B118 : bibliothèque éditoriale, palette héritée de l'espace actif. */
 .lg-library-tabs { display:flex; gap:24px; border-bottom:1px solid var(--sp-line); }
@@ -1369,9 +1369,9 @@ h1, h2, h3 { text-wrap: balance; }
 .lg-library-external { color:var(--sp-stroke); font-size:13.5px; text-decoration:underline; text-underline-offset:4px; }
 
 /* D115 · alerte du coffre : bordeaux d'alerte, comme les pages d'urgence, quel que soit l'espace. */
-.lg-coffre-alerte { background: linear-gradient(180deg, #7A2E2C 0%, #A5534F 50%, #C98B86 100%); color: #EBC7C4; }
-.lg-coffre-alerte-btn { background: #EBC7C4; color: #7A2E2C; }
-.lg-coffre-alerte-link { color: #7A2E2C; }
+.lg-coffre-alerte { background: linear-gradient(180deg, #45152F 0%, #8B606E 50%, #BD8D9B 100%); color: #EBC7C4; }
+.lg-coffre-alerte-btn { background: #EBC7C4; color: #45152F; }
+.lg-coffre-alerte-link { color: #45152F; }
 
 /* Ajouts-5 : Aujourd'hui conserve une structure unique, avec une seule carte. */
 .lg-today-engine { --today-card-bg:var(--lg-blue); --today-card-ink:var(--lg-deep); --today-button-bg:var(--lg-deep); --today-button-ink:var(--lg-mint); }
@@ -1412,7 +1412,6 @@ h1, h2, h3 { text-wrap: balance; }
 .lg-support-meta { font-size:13px; line-height:1.45; margin-top:6px; }
 .lg-support-card > a,.lg-support-card > button { --sp-btn-bg:var(--support-button-bg); --sp-btn-fg:var(--support-button-ink); margin-top:16px; min-height:44px; height:auto; padding-block:10px; text-align:center; }
 .lg-support-danger { --support-card-bg:var(--lg-bordeaux); --support-card-ink:var(--lg-blush); --support-button-bg:var(--lg-blush); --support-button-ink:var(--lg-bordeaux); }
-.lg-support-sections-root { counter-reset: lg-sup; }
 .lg-support-section { margin-top:56px; counter-increment: lg-sup; }
 .lg-support-section .lg-section { position:relative; font-size:26px; line-height:1.15; font-style:normal; letter-spacing:-.005em; color:var(--sp-ink) !important; margin:0 0 6px; padding-top:22px; text-wrap:balance; }
 .lg-support-section .lg-section::before { content:""; position:absolute; top:0; left:0; width:28px; height:1px; background:var(--sp-accent); }
@@ -1434,3 +1433,148 @@ h1, h2, h3 { text-wrap: balance; }
 .lg-practical-card > a { margin-top:16px; height:auto; min-height:44px; padding-block:10px; text-align:center; }
 .lg-practical-blocked { margin-top:20px; }
 .lg-practical-blocked .lg-row-sub { font-size:12px; }
+
+/* ==================================================================
+   LEGATO · CHARTE COULEURS PAR ESPACE + RESPIRATION (octobre 2026)
+   Bloc unique, à garder en toute fin de fichier.
+   Chaque onglet a sa palette ; toutes ses pages en héritent.
+   ================================================================== */
+
+/* 0. Couleurs communes */
+:root {
+  --lg-bordeaux: #45152F;      /* bordeaux validé, partout */
+  --lg-green: #5ABB90;         /* vert de Démarches */
+  --lg-support-blue: #496C90;  /* bleu foncé de Soutien */
+  --lg-nav-bg: #2C4B40; --lg-nav-text: #F7F4EF; --lg-nav-selected: #F7F4EF; /* barre par défaut */
+}
+
+/* 1. Palette de chaque onglet (toutes ses pages)
+   --sp-block / --sp-block-ink : encart et texte de l'encart
+   --sp-btn-bg / --sp-btn-fg   : bouton principal
+   --sp-accent                 : « Ensuite », titres de rubrique, numéros
+   --lg-nav-*                  : barre du bas (fond, pictos, onglet actif)
+   --lg-presence-*             : rond de la flèche Présence
+   --lg-help-*                 : rond du point d'interrogation « Je suis bloqué » */
+.lg-space-today {
+  --sp-block: var(--lg-blue); --sp-block-ink: var(--lg-bordeaux);
+  --sp-btn-bg: var(--lg-bordeaux); --sp-btn-fg: var(--lg-blue);
+  --sp-accent: var(--lg-bordeaux); --sp-fill: var(--lg-bordeaux); --sp-title-accent: var(--lg-deep);
+  --lg-nav-bg: var(--lg-blush); --lg-nav-text: var(--lg-bordeaux); --lg-nav-on: var(--lg-bordeaux);
+  --lg-presence-bg: var(--lg-bordeaux); --lg-presence-fg: var(--lg-blush);
+  --lg-help-bg: var(--lg-blue); --lg-help-fg: var(--lg-bordeaux);
+}
+.lg-space-support {
+  --sp-block: var(--lg-linen); --sp-block-ink: var(--lg-support-blue);
+  --sp-btn-bg: var(--lg-blue); --sp-btn-fg: var(--lg-support-blue);
+  --sp-accent: var(--lg-support-blue); --sp-fill: var(--lg-support-blue); --sp-title-accent: var(--lg-deep);
+  --lg-nav-bg: var(--lg-bordeaux); --lg-nav-text: var(--lg-blue); --lg-nav-on: var(--lg-support-blue);
+  --lg-presence-bg: var(--lg-blue); --lg-presence-fg: var(--lg-support-blue);
+  --lg-help-bg: var(--lg-deep); --lg-help-fg: var(--lg-mint);
+  --sp-linen-ink: var(--lg-support-blue); --sp-select-ink: var(--lg-support-blue); /* texte sur le lin : bleu foncé */
+}
+.lg-space-practical {
+  --lg-coral: var(--lg-green); --lg-coral-text: var(--lg-green); /* l'orange de Démarches devient le vert */
+  --sp-block: var(--lg-green); --sp-block-ink: var(--lg-cream);
+  --sp-btn-bg: var(--lg-deep); --sp-btn-fg: var(--lg-mint);
+  --sp-accent: var(--lg-green); --sp-fill: var(--lg-green); --sp-title-accent: var(--lg-deep);
+  --lg-nav-bg: var(--lg-linen); --lg-nav-text: var(--lg-deep); --lg-nav-on: var(--lg-deep);
+  --lg-presence-bg: var(--lg-deep); --lg-presence-fg: var(--lg-mint);
+  --lg-help-bg: var(--lg-green); --lg-help-fg: var(--lg-cream);
+}
+.lg-space-memory {
+  --sp-block: var(--lg-blush); --sp-block-ink: var(--lg-bordeaux);
+  --sp-btn-bg: var(--lg-bordeaux); --sp-btn-fg: var(--lg-blush);
+  --sp-accent: var(--lg-bordeaux); --sp-fill: var(--lg-bordeaux); --sp-stroke: var(--lg-bordeaux);
+  --lg-nav-bg: var(--lg-deep); --lg-nav-text: var(--lg-cream); --lg-nav-on: var(--lg-bordeaux);
+  --lg-presence-bg: var(--lg-blush); --lg-presence-fg: var(--lg-bordeaux);
+}
+.lg-space-community {
+  --sp-bg: var(--lg-cream); --sp-ink: var(--lg-deep); --sp-select: var(--lg-linen); /* fond de page crème */
+  --lg-sub: #6F7F76; --lg-line-1: rgba(44, 75, 64, 0.12); --lg-line-2: rgba(44, 75, 64, 0.28);
+  --sp-block: var(--lg-blush); --sp-block-ink: var(--lg-bordeaux);
+  --sp-btn-bg: var(--lg-bordeaux); --sp-btn-fg: var(--lg-blush);
+  --sp-accent: var(--lg-bordeaux); --sp-fill: var(--lg-bordeaux); --sp-stroke: var(--lg-bordeaux);
+  --lg-nav-bg: var(--lg-blue); --lg-nav-text: var(--lg-deep); --lg-nav-on: var(--lg-deep);
+  --lg-presence-bg: var(--lg-bordeaux); --lg-presence-fg: var(--lg-blush);
+}
+
+/* Questionnaires et écran « C'est prêt » de l'onboarding : on garde le vert d'origine */
+.lg-space-today > .mx-auto.flex.min-h-dvh { --sp-block: var(--lg-blue); --sp-block-ink: var(--lg-deep); --sp-btn-bg: var(--lg-deep); --sp-btn-fg: var(--lg-mint); --sp-accent: var(--lg-deep); --sp-fill: var(--lg-deep); }
+
+/* 2. Éléments communs qui suivent la palette */
+.lg-bottom-nav a[data-tab-selected="true"],
+:is(.lg-space-today, .lg-space-support, .lg-space-practical, .lg-space-memory, .lg-space-community) .lg-bottom-nav a[data-tab-selected="true"] { color: var(--lg-nav-on, var(--lg-nav-bg)); }
+.lg-today-presence > span:last-child,
+:is(.lg-space-today, .lg-space-support, .lg-space-practical, .lg-space-memory, .lg-space-community) .lg-today-presence > span:last-child { background: var(--lg-presence-bg, var(--lg-blue)); color: var(--lg-presence-fg, var(--lg-deep)); }
+.lg-today-help-icon,
+:is(.lg-space-today, .lg-space-support, .lg-space-practical, .lg-space-memory, .lg-space-community) .lg-today-help-icon { background: var(--lg-help-bg, var(--lg-deep)); color: var(--lg-help-fg, var(--lg-mint)); }
+/* « Ensuite », titres de rubrique : couleur d'accent de l'onglet… */
+:is(.lg-space-today, .lg-space-support, .lg-space-practical, .lg-space-memory, .lg-space-community) .lg-section { color: var(--sp-accent) !important; }
+/* …sauf dans un encart, où ils prennent la couleur du texte de l'encart */
+[style*="--sp-block"] .lg-section, .lg-practical-card .lg-section, .lg-community-vigil .lg-section { color: var(--sp-block-ink) !important; }
+
+/* 3. Encarts principaux des onglets */
+.lg-today-engine { --today-card-bg: var(--lg-blue); --today-card-ink: var(--lg-bordeaux); --today-button-bg: var(--lg-bordeaux); --today-button-ink: var(--lg-blue); }
+.lg-support-engine { --support-title: var(--lg-support-blue); --support-card-bg: var(--lg-linen); --support-card-ink: var(--lg-support-blue); --support-button-bg: var(--lg-blue); --support-button-ink: var(--lg-support-blue); }
+.lg-space-practical .lg-practical-card { background: var(--sp-block); color: var(--sp-block-ink); }
+.lg-space-practical .lg-practical-card .lg-practical-label { color: var(--sp-block-ink); }
+.lg-space-practical .lg-practical-card > a { --sp-btn-bg: var(--lg-deep); --sp-btn-fg: var(--lg-mint); border: 0; }
+.lg-community-vigil { background: var(--lg-blush); color: var(--lg-bordeaux); }
+
+/* 4. Soutien : titres de rubrique d'origine (italique 17 px), en bleu */
+.lg-support-section .lg-section { position: static; font-size: 17px; line-height: inherit; font-style: italic; letter-spacing: normal; padding-top: 0; margin: 0 0 2px; }
+.lg-support-section .lg-section::before { content: none; }
+.lg-support-section .lg-section-dash { display: inline; }
+.lg-support-section .lg-row-title { font-family: var(--lg-serif); font-size: 21px; line-height: 1.15; }
+.lg-support-section .lg-row-sub { font-size: 12px; line-height: 1.45; }
+
+/* 5. Respiration : plus d'espace entre chaque partie */
+.lg-today-card, .lg-support-card, .lg-practical-card { margin-top: 30px; }
+.lg-support-section { margin-top: 52px; }
+:is(.lg-space-today, .lg-space-support, .lg-space-practical, .lg-space-memory, .lg-space-community) > .mx-auto > .lg-section { margin-top: 52px; }
+:is(.lg-space-today, .lg-space-support, .lg-space-practical, .lg-space-memory, .lg-space-community) > .mx-auto > .lg-today-presence { margin-top: 44px; }
+.lg-support-extras { margin-top: 44px; color: var(--sp-sub); font-size: 12px; }
+.lg-community-extras { margin-top: 44px; }
+.garden-d5 .lg-memory-extras { margin-top: 52px; }
+
+/* 6. « Autres pages » / « Autres options » : petite flèche qui pivote */
+.lg-support-extras summary, .lg-community-extras summary, .lg-memory-extras > summary { display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; }
+.lg-support-extras summary { padding: 8px 0; border: 0; font-size: 12px; font-weight: 400; }
+.lg-support-extras summary::-webkit-details-marker, .lg-community-extras summary::-webkit-details-marker, .lg-memory-extras > summary::-webkit-details-marker { display: none; }
+.lg-support-extras summary svg, .lg-community-extras summary svg, .lg-memory-extras > summary svg { transition: transform .2s; }
+.lg-support-extras[open] summary svg, .lg-community-extras[open] summary svg, .lg-memory-extras[open] > summary svg { transform: rotate(90deg); }
+
+/* 7. Expériences de Mémoire (lettre, bougie, lanterne) : un os très clair en haut, un rose violet en bas,
+      texte bordeaux lisible partout ; bouton bordeaux au texte rose */
+:root { --lg-grad-memoire: linear-gradient(180deg, #F5EFE6 0%, #EFDCDA 45%, #CFA9C3 100%); }
+.lg-experience.lg-space-memory .lg-exp-btn { background: var(--lg-bordeaux); color: var(--lg-blush); }
+.lg-experience .lg-exp-btn:disabled { opacity: .5; }
+
+/* 8. La lettre à laisser partir : écrite directement sur le dégradé, sur des lignes fines
+      bordeaux qui s'effacent vers le bas (pas de cadre, pas de feuille blanche) */
+.lg-letter { flex: 1; align-self: stretch; width: 100%; margin-top: 44px; text-align: left; transition: opacity 1.3s, transform 1.3s; }
+.lg-letter-date { min-height: 16px; font-family: var(--lg-mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: rgba(69, 21, 47, .6); }
+.lg-letter-to { margin-top: 18px; font-family: var(--lg-serif); font-style: italic; font-size: 24px; line-height: 1.2; color: var(--lg-bordeaux); }
+.lg-letter-sheet { position: relative; margin-top: 10px; padding-bottom: 120px; }
+.lg-letter-sheet::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(180deg, transparent 0 39px, rgba(69, 21, 47, .2) 39px 40px);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 120px), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 120px), transparent 100%); }
+.lg-letter-sheet textarea { position: relative; display: block; width: 100%; min-height: 160px; padding: 0; overflow: hidden; resize: none; border: 0; outline: none; background: transparent;
+  font-family: var(--lg-serif); font-style: italic; font-size: 20px; line-height: 40px; color: var(--lg-bordeaux); }
+.lg-letter-sheet textarea::placeholder { color: rgba(69, 21, 47, .5); opacity: 1; }
+
+/* 9. Encarts : ce qui est posé sur l'encart d'un onglet prend la couleur de texte de cet encart
+      (vert → crème en Démarches, lin → bleu foncé en Soutien, bleu → bordeaux dans Aujourd'hui,
+      rose → bordeaux en Mémoire et Communauté). Les liens et boutons à contour suivent aussi. */
+/* (le style s'écrit « background:var(--sp-block) » au premier affichage, « background: var(--sp-block) » ensuite : on vise les deux) */
+:is([style*="background:var(--sp-block)"], [style*="background: var(--sp-block)"], .lg-step10-note, .lg-sound-resume) { color: var(--sp-block-ink); --sp-stroke: var(--sp-block-ink); }
+:is([style*="background:var(--sp-block)"], [style*="background: var(--sp-block)"], .lg-step10-note, .lg-sound-resume) :is(.lg-mono, .lg-lead, .lg-row-sub, .lg-sound-sub) { color: inherit; }
+:is([style*="background:var(--sp-block)"], [style*="background: var(--sp-block)"], .lg-step10-note, .lg-sound-resume) [class*="lg-space-"] { --sp-stroke: var(--sp-block-ink); }
+:is(.lg-space-today, .lg-space-support, .lg-space-practical, .lg-space-memory, .lg-space-community) :is(.eyebrow, .mono-label) { color: var(--lg-sub); }
+
+/* 10. Respiration, suite : « Autres options » et « Je suis bloqué » plus aérés, texte jamais collé au tableau du dessus */
+.lg-memory-extras > summary, .lg-step10-extras > summary { min-height: 52px; }
+.lg-today-blocked { padding-block: 18px; }
+.garden-d5 dl + .gd-lead { margin-top: 22px; }
+
