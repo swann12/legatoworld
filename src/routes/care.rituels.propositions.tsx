@@ -61,7 +61,8 @@ function Propositions() {
             <p className="lg-row-title">{p.title}</p>
             <p className="lg-row-sub mt-1">{p.why}</p>
             <p className="lg-mono mt-2" style={{ color: "var(--sp-accent)" }}>{p.meta}</p>
-            <div className="mt-3"><OutlineButton to={p.to} params={p.params} search={p.search}>Voir</OutlineButton></div>
+            <div className="mt-4"><OutlineButton to={p.to}
+ params={p.params} search={p.search}>Voir</OutlineButton></div>
           </div>
         ))}
       </div>

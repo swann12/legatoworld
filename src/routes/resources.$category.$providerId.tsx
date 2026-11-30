@@ -65,7 +65,8 @@ function Fiche() {
       {days.map((d) => (
         <div key={d[0].day} className="mt-4">
           <p className="lg-mono" style={{ color: "var(--sp-ink)" }}>{d[0].day}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
+
             {d.map((s) => {
               const on = sel?.iso === s.iso;
               return (

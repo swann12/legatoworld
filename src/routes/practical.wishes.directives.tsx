@@ -28,7 +28,8 @@ function Directives() {
         { label: "À garder", value: "Chez elle, chez son médecin" },
       ]} />
       <SectionTitle className="mt-9">Pour en parler avec elle</SectionTitle>
-      <div className="mt-3 p-5" style={{ background: "var(--sp-block)" }}>
+      <div className="mt-4 p-5" style={{ background: "var(--sp-block)" }}>
+
         <p className="lg-title" style={{ fontSize: 22 }}>Des mots pour commencer</p>
         <p className="mt-1 text-[14px]">Sans urgence, quand elle est prête.</p>
         {open && <ul className="mt-4 space-y-3">{PHRASES.map((p) => <li key={p} style={{ fontFamily: "var(--lg-serif)", fontSize: 18 }}>{p}</li>)}</ul>}

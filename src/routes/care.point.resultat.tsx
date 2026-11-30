@@ -66,7 +66,8 @@ function Avance() {
         {better ? "Ce mois-ci, plus de journées vivables que le mois dernier." : "Voici vos journées, mois par mois."} Les mauvais jours restent normaux.
       </Lead>
       <div className="mt-8 flex h-[150px] items-end gap-5" style={{ borderBottom: "1px solid var(--sp-line-2)" }}>
-        {pts.length === 0 && <p className="text-[13px]" style={{ color: "var(--sp-sub)" }}>Votre premier point du mois apparaîtra ici.</p>}
+        {pts.length === 0 && <p className="pb-4 text-[13px]" style={{ color: "var(--sp-sub)" }}>
+Votre premier point du mois apparaîtra ici.</p>}
         {pts.map((p, i) => (
           <div key={p.month} className="flex flex-1 flex-col items-center gap-2">
             <div className="w-full" style={{ height: `${20 + livable(p) * 38}px`, background: i === pts.length - 1 ? "var(--lg-deep)" : "var(--sp-block)" }} />

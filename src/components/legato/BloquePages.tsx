@@ -15,7 +15,8 @@ const coral = { color: "var(--sp-accent)" } as const;
 
 function ListRow({ to, title, subtitle }: { to: string; title: string; subtitle: string }) {
   return (
-    <Link to={to} className="flex items-center justify-between gap-[10px] py-[14px]" style={{ borderBottom: "1px solid var(--sp-line)" }}>
+    <Link to={to} className="flex items-center justify-between gap-[10px] py-[18px]" style={{ borderBottom: "1px solid var(--sp-line)" }}>
+
       <span className="flex flex-col gap-[3px]">
         <span style={{ ...serif, fontSize: 19, lineHeight: 1.15 }}>{title}</span>
         <span className="text-[12.5px]" style={sub}>{subtitle}</span>
@@ -30,7 +31,8 @@ export function BloqueHome() {
   return (
     <StandardLayout space="practical" back="/practical" backLabel="Démarches" activeTab="/practical">
       <PageTitle space="practical" className="pt-[22px]">Qu'est-ce qui<br /><em>vous bloque ?</em></PageTitle>
-      <Link to="/practical/bloque/presence" className="mt-4 flex items-center rounded-full px-4 py-3" style={{ border: "1px solid var(--sp-line-2)" }}>
+      <Link to="/practical/bloque/presence" className="mt-6 flex items-center rounded-full px-4 py-3"
+ style={{ border: "1px solid var(--sp-line-2)" }}>
         <span className="italic" style={{ ...serif, fontSize: 17, color: "var(--sp-sub)" }}>Décrivez votre situation, Présence vous oriente…</span>
       </Link>
       <div className="mt-[10px]">
@@ -80,13 +82,16 @@ export function SituationPage({ s }: { s: Situation }) {
   return (
     <StandardLayout space="practical" back={`/practical/bloque/${fam.slug}`} backLabel={fam.label} activeTab="/practical">
       <PageTitle space="practical" size={30} className="pt-[22px]">{title[0]}<br /><em>{title[1]}</em></PageTitle>
-      {s.en_clair && <EnClair space="practical" className="mt-4">{s.en_clair}</EnClair>}
-      <p className="mt-[18px] italic" style={{ ...serif, fontSize: 17, ...coral }}>Dans l'ordre —</p>
+      {s.en_clair && <EnClair space="practical" className="mt-6">{s.en_clair}</EnClair>}
+
+      <p className="mt-[34px] italic" style={{ ...serif, fontSize: 17, ...coral }}>Dans l'ordre —</p>
+
       <div>
         {s.etapes.map((e, i) => {
           const t = e.action ? targetFor(s, e.action) : null;
           return (
-            <div key={i} className="grid py-3" style={{ gridTemplateColumns: "28px 1fr", borderBottom: i < s.etapes.length - 1 ? "1px solid var(--sp-line)" : "none" }}>
+            <div key={i} className="grid py-4" style={{ gridTemplateColumns: "28px 1fr",
+ borderBottom: i < s.etapes.length - 1 ? "1px solid var(--sp-line)" : "none" }}>
               <span style={{ ...serif, fontSize: 21, lineHeight: 1.1, ...coral }}>{i + 1}</span>
               <span>
                 <span className="block text-[14.5px] leading-[1.45]">{e.texte}</span>
@@ -98,12 +103,14 @@ export function SituationPage({ s }: { s: Situation }) {
       </div>
       {s.papiers.length > 0 && (
         <div className="mt-[14px] flex flex-wrap gap-[6px]">
-          <span className="lg-mono w-full" style={sub}>Il vous faut</span>
+          <span className="lg-mono mb-2 w-full" style={sub}>Il vous faut</span>
+
           {s.papiers.map((p) => <span key={p} className="rounded-[13px] px-[10px] py-[5px] text-[12.5px]" style={{ border: "1px solid var(--sp-line-2)" }}>{p}</span>)}
         </div>
       )}
       {main && s.bouton_principal && <div className="pt-5"><MainButton t={main} label={s.bouton_principal.libelle} /></div>}
-      <p className="lg-mono mt-[14px]" style={sub}>Source : {s.source}{s.verifie_le ? ` · vérifié en ${verifiedWords(s.verifie_le)}` : ""}</p>
+      <p className="lg-mono mt-5" style={sub}>Source : {s.source}
+{s.verifie_le ? ` · vérifié en ${verifiedWords(s.verifie_le)}` : ""}</p>
       {s.statut === "a_verifier" && <p className="lg-mono mt-1" style={coral}>à vérifier</p>}
     </StandardLayout>
   );

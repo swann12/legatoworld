@@ -46,7 +46,7 @@ function Conversation() {
               </span>
             </div>
             <h1 className="lg-title mt-4 text-[25px] leading-[1.2]">{t.body || t.title}</h1>
-            <div className="mt-4 flex items-center gap-[14px] pb-[18px]" style={{ borderBottom: "1px solid var(--sp-line-2)" }}>
+            <div className="mt-5 flex items-center gap-[14px] pb-[18px]" style={{ borderBottom: "1px solid var(--sp-line-2)" }}>
               <button type="button" onClick={() => c.toggleCare(t.id)} aria-pressed={cared}
                 className="inline-flex h-9 items-center gap-2 rounded-full px-[14px] text-[13.5px] transition-colors"
                 style={cared

@@ -50,7 +50,8 @@ function NewDate() {
       <Field className="mt-8" label="Quelle date" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Son anniversaire" />
       <Field className="mt-6" label="Le · chaque année" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
       <p className="lg-mono mt-6">Vous le rappeler</p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
+
         {REMINDERS.map((r) => {
           const on = reminder === r.id;
           return (

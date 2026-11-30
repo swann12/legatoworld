@@ -72,7 +72,8 @@ function CategoryPage() {
         {/* Filtres */}
         <div>
           <p className="eyebrow">Filtrer</p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
+
             {([
               ["tous", "Toutes"],
               ["visio", "À distance"],

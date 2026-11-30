@@ -63,7 +63,8 @@ function Settings() {
       <ToggleRow title="La communauté" subtitle="Groupes et veillées" checked={p.communaute} onChange={set("communaute")} last />
       {kind === "deuil" && p.demarches && <>
         <SectionLabel className="mt-6">Où en êtes-vous avec les papiers ?</SectionLabel>
-        <div className="mt-3 flex flex-col gap-[10px]">
+        <div className="mt-4 flex flex-col gap-[10px]">
+
           {PAPERS.map((o) => <OptionCard key={o.id} label={o.label} selected={papers === o.id} onClick={() => choosePapers(o.id)} />)}
         </div>
         {papers === "delegue" && (

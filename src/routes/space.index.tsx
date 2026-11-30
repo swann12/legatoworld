@@ -42,7 +42,8 @@ function Spaces() {
       {space && (
         <>
           <SectionLabel className="mt-8">Ouvert en ce moment</SectionLabel>
-          <div className="mt-3 px-5 py-5" style={{ border: "1px solid var(--sp-stroke)" }}>
+          <div className="mt-4 px-5 py-5" style={{ border: "1px solid var(--sp-stroke)" }}>
+
             <div className="flex items-baseline justify-between gap-3">
               <span style={{ fontFamily: "var(--lg-serif)", fontSize: 25 }}>{space.name}</span>
               <span className="lg-mono" style={{ color: "var(--sp-ink)" }}>{SPACE_KIND_LABEL[spaceKind(space)]}</span>

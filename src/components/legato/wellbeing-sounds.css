@@ -1,13 +1,15 @@
 .lg-sounds .lg-sound-title {display:block;font-family:var(--lg-serif);font-size:20px;line-height:1.15;}
 .lg-sound-sub {display:block;font-family:var(--lg-sans);font-size:12.5px;line-height:1.4;color:var(--sp-sub);}
-.lg-sound-row {display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--sp-line);color:var(--sp-ink);}
+.lg-sound-row {display:flex;align-items:center;gap:14px;padding:18px 0;
+border-bottom:1px solid var(--sp-line);color:var(--sp-ink);}
 .lg-sound-row .lg-sound-sub{margin-top:3px;}
 .lg-sound-play {display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;border-radius:50%;background:var(--sp-btn-bg);color:var(--sp-btn-fg);}
 .lg-sound-duration{max-width:85px;text-align:right;font-size:10.5px;}
 .lg-sound-resume{display:flex;align-items:center;gap:12px;background:var(--sp-block);padding:18px 20px;}
 .lg-sound-resume a {height:44px;padding:0 20px;flex-shrink:0;}
 .lg-sound-menu {border-top:1px solid var(--sp-line-2);}
-.lg-sound-menu a{padding-block:15px;}
+.lg-sound-menu a{padding-block:19px;}
+
 .lg-sound-timerline {display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .lg-sounds .lg-sound-choice {min-width:88px;height:44px;border:1px solid var(--sp-line-2);border-radius:22px;padding:0 16px;color:var(--sp-ink);font-size:14.5px;}
 .lg-sounds .lg-sound-choice.is-selected {background:var(--lg-deep);color:var(--lg-mint);border-color:var(--lg-deep);}

@@ -10,7 +10,8 @@ const CANNOT = ["Remplacer un médecin, un psychologue ou un notaire.", "Répond
 export function PresenceInfos() {
   const [done, setDone] = useState(false);
   const List = ({ items }: { items: string[] }) => (
-    <ul className="mt-2">{items.map((t, i) => <li key={t} className="py-[13px]" style={{ ...line, borderBottom: i < items.length - 1 ? "1px solid var(--sp-line)" : "none" }}>{t}</li>)}</ul>
+    <ul className="mt-2">{items.map((t, i) => <li key={t} className="py-[17px]"
+ style={{ ...line, borderBottom: i < items.length - 1 ? "1px solid var(--sp-line)" : "none" }}>{t}</li>)}</ul>
   );
   return (
     <StandardLayout space="support" back="/presence" backLabel="Présence" activeTab="/care">

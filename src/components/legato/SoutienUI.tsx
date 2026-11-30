@@ -30,7 +30,8 @@ export function Chip({ on, children, onClick }: { on?: boolean; children: ReactN
 
 export function Quote({ children }: { children: ReactNode }) {
   return (
-    <div className="mt-[10px] px-5 py-[18px]" style={{ background: "var(--sp-block)", color: "var(--sp-block-ink)" }}>
+    <div className="mt-[14px] px-5 py-[18px]" style={{ background: "var(--sp-block)", color: "var(--sp-block-ink)" }}>
+
       <p style={{ fontFamily: "var(--lg-serif)", fontSize: 18, lineHeight: 1.45 }}>{children}</p>
     </div>
   );

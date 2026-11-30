@@ -9,7 +9,8 @@ import { loadTaskSteps, toggleTaskStep } from "@/lib/task-steps";
 const serif = { fontFamily: "var(--lg-serif)", fontWeight: 400 } as const;
 
 export function SectionTitle({ children, accent = true, className = "" }: { children: string; accent?: boolean; className?: string }) {
-  return <p className={className} style={{ ...serif, fontSize: 17, fontStyle: "italic", color: accent ? "var(--sp-accent)" : "var(--sp-ink)", margin: "0 0 2px" }}>{children} —</p>;
+  return <p className={className} style={{ ...serif, fontSize: 17, fontStyle: "italic", color: accent ? "var(--sp-accent)" : "var(--sp-ink)", marginBottom: 2 }}>{children} —</p>;
+
 }
 
 export function useAnimal() {

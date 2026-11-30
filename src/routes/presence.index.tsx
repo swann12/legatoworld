@@ -137,7 +137,8 @@ function Presence() {
       <form className="sticky bottom-0 mt-auto pt-8 pb-6" style={{ background: "var(--sp-bg)" }} onSubmit={(e) => { e.preventDefault(); void send(); }}>
         {notice && <p role="status" className="lg-lead mb-4">{notice} <TextLink to="/start/garder">Créer mon espace</TextLink></p>}
         <ChatInput value={draft} onChange={setDraft} onMic={toggle} pending={pending} listening={listening} />
-        <div className="mt-[10px] flex flex-wrap items-center justify-between gap-2 text-[11px]" style={{ color: "var(--sp-sub)" }}>
+        <div className="mt-[14px] flex flex-wrap items-center justify-between gap-2 text-[11px]"
+ style={{ color: "var(--sp-sub)" }}>
           <span>{listening ? "Je vous écoute…" : "Vos échanges restent privés."}</span>
           <TextLink to="/presence/infos">Ce qu'elle peut faire</TextLink>
         </div>

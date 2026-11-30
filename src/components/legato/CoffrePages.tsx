@@ -22,7 +22,8 @@ const Owner = ({ back, backLabel, children }: { back: string; backLabel: string;
 
 function DocRow({ title, subtitle, to, params, last, right }: { title: string; subtitle: string; to: string; params?: Record<string, string>; last?: boolean; right?: ReactNode }) {
   return (
-    <Link to={to} params={params as never} className="flex items-center gap-3 py-[14px]" style={{ borderBottom: last ? "none" : line, color: "var(--sp-ink)" }}>
+    <Link to={to} params={params as never} className="flex items-center gap-3 py-[18px]"
+ style={{ borderBottom: last ? "none" : line, color: "var(--sp-ink)" }}>
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
         <span style={{ ...serif, fontSize: 19, lineHeight: 1.15 }}>{title}</span>
         <span className="text-[12.5px]" style={sub}>{subtitle}</span>
@@ -159,7 +160,8 @@ export function CoffreDocument({ id }: { id: string }) {
         </button>
       )}
       <p className="lg-mono mt-6" style={sub}>Pour qui</p>
-      <div className="mt-[10px] flex flex-wrap gap-2">
+      <div className="mt-[14px] flex flex-wrap gap-2">
+
         {c.recipients.map((r) => {
           const on = f.recipients.includes(r.id);
           return <button key={r.id} type="button" aria-pressed={on} onClick={() => toggleWho(r.id)} className="h-[38px] rounded-full px-4 text-[14px]"

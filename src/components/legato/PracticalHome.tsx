@@ -18,7 +18,8 @@ const serif = { fontFamily: "var(--lg-serif)", fontWeight: 400 } as const;
 const sub = { color: "var(--sp-sub)" } as const;
 
 function Label({ children, accent, className = "" }: { children: string; accent: boolean; className?: string }) {
-  return <p className={className} style={{ ...serif, fontSize: 17, fontStyle: "italic", color: accent ? "var(--sp-accent)" : "var(--sp-ink)", margin: "0 0 2px" }}>{children} —</p>;
+  return <p className={className} style={{ ...serif, fontSize: 17, fontStyle: "italic", color: accent ? "var(--sp-accent)" : "var(--sp-ink)", marginBottom: 2 }}>{children} —</p>;
+
 }
 
 /** B013–B016 · l'onglet Démarches suit la réponse « Où en êtes-vous avec les papiers ? » (§6). */

@@ -34,7 +34,8 @@ function Nouveau() {
       <Field space="support" className="mt-8" label="Avec qui" placeholder="Maître Blanc, notaire" value={who} onChange={(e) => setWho(e.target.value)} />
       <Field space="support" className="mt-6" label="Quand" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
       <p className="lg-mono mt-8">Si vous n'êtes pas en état ce jour-là</p>
-      <div className="mt-3 space-y-2.5">
+      <div className="mt-4 space-y-2.5">
+
         {(Object.keys(IMPORTANCE) as Importance[]).map((k) => (
           <OptionCard key={k} space="support" label={IMPORTANCE[k].label} hint={IMPORTANCE[k].hint} selected={imp === k} onClick={() => setImp(k)} />
         ))}

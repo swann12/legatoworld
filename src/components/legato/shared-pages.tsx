@@ -94,7 +94,8 @@ export function SiteOfficiel({ site, url, papiers, duree }: { site: string; url:
       <SectionLabel space="practical" className="mt-6">Préparez d'abord</SectionLabel>
       <ul className="mt-1">
         {papiers.map((p) => (
-          <li key={p} className="py-3 text-[15px]" style={{ borderBottom: "1px solid var(--sp-line)", ...serif, fontSize: 19 }}>{p}</li>
+          <li key={p} className="py-4 text-[15px]"
+ style={{ borderBottom: "1px solid var(--sp-line)", ...serif, fontSize: 19 }}>{p}</li>
         ))}
       </ul>
       <div className="mt-6 grid grid-cols-2 gap-3">

@@ -35,7 +35,8 @@ function Presentation() {
         <h1 className="lg-title pt-3" style={{ fontSize: 30 }}>Ce que Legato<br /><em>fait pour vous.</em></h1>
         <ol className="mt-5" style={{ borderTop: "1px solid var(--lg-line-2)" }}>
           {ITEMS.map((it, i) => (
-            <li key={it.t} className="grid grid-cols-[36px_1fr] py-[14px]" style={{ borderBottom: "1px solid var(--lg-line-2)" }}>
+            <li key={it.t} className="grid grid-cols-[36px_1fr] py-[18px]"
+ style={{ borderBottom: "1px solid var(--lg-line-2)" }}>
               <span style={{ fontFamily: "var(--lg-serif)", fontSize: 22 }}>{i + 1}</span>
               <span>
                 <span className="block" style={{ fontFamily: "var(--lg-serif)", fontSize: 20, lineHeight: 1.15 }}>{it.t}</span>
