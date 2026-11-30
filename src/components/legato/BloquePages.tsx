@@ -36,7 +36,7 @@ export function BloqueHome() {
         <span className="italic" style={{ ...serif, fontSize: 17, color: "var(--sp-sub)" }}>Décrivez votre situation, Présence vous oriente…</span>
       </Link>
       <div className="mt-[10px]">
-        <ListRow to="/practical/bloque/cat-heures" title="Les premières heures" subtitle="À la maison, à l'hôpital, à l'étranger, accident, enfant, suicide" />
+        <ListRow to="/practical/bloque/cat-heures" title="Les premières heures" subtitle="À la maison, à l'hôpital, à l'étranger, rapatriement, accident, enfant, suicide" />
         <ListRow to="/practical/bloque/cat-acces" title="Accès, argent, papiers" subtitle="Mots de passe, comptes bloqués, papiers introuvables, crédits" />
         <ListRow to="/practical/bloque/cat-famille" title="Famille, maison, travail" subtitle="Enfants, logement, voiture, animal, congés" />
         <ListRow to="/practical/bloque/cat-vivant" title="Il est en vie mais ne peut plus décider" subtitle="Hospitalisé, dans le coma, agir à sa place" />

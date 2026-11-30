@@ -125,10 +125,10 @@
    "ecran": "b-etranger",
    "famille": "premieres-heures",
    "titre": "Le décès a eu lieu à l'étranger",
-   "en_clair": "Le consulat est le bureau de la France dans le pays. Il vous aide sur place.",
+   "en_clair": "Le consulat est le bureau de la France dans le pays. Il vous aide sur place et autorise le retour du corps en France.",
    "etapes": [
     {
-     "texte": "Le décès est déclaré à l'état civil du pays. Prévenez l'ambassade ou le consulat de France : il vous aide pour les obsèques ou le rapatriement.",
+     "texte": "Prévenez l'ambassade ou le consulat de France. La nuit et le week-end, le Centre de crise répond au 01 53 59 11 00.",
      "action": {
       "libelle": "Trouver le consulat",
       "type": "lien_officiel",
@@ -136,21 +136,80 @@
      }
     },
     {
-     "texte": "Vérifiez son assurance voyage, ou celle de sa carte bancaire, pour le rapatriement.",
+     "texte": "Avant de choisir des pompes funèbres, appelez son assistance : carte bancaire, assurance voyage ou contrat obsèques. Elle peut tout organiser et payer le rapatriement. Sans assurance, les frais restent à la famille.",
+     "action": {
+      "libelle": "Retrouver ses contrats",
+      "type": "page",
+      "cible": "b-papiers"
+     }
+    },
+    {
+     "texte": "Choisissez avec la famille : faire revenir le corps, ou une crémation sur place puis rapatrier l'urne, plus simple et moins coûteux.",
      "action": null
     },
     {
-     "texte": "Le consulat peut transcrire l'acte de décès en France : c'est recommandé pour la succession et la retraite.",
+     "texte": "Des pompes funèbres organisent le transport. En France, la mairie du lieu d'inhumation donne son accord, puis le consulat autorise le départ. Le cercueil est scellé : il ne pourra pas être rouvert.",
+     "action": {
+      "libelle": "Trouver des pompes funèbres",
+      "type": "page",
+      "cible": "f-pompes-funebres"
+     }
+    },
+    {
+     "texte": "Demandez au consulat de transcrire l'acte de décès en France : c'est utile pour la succession et la retraite. Ses papiers d'identité sont à lui rendre.",
      "action": null
     }
    ],
    "papiers": [
     "Son passeport",
+    "L'acte de décès du pays",
     "Ses contrats d'assurance"
    ],
    "bouton_principal": null,
-   "source": "service-public.fr (F911)",
-   "verifie_le": "2026-10",
+   "source": "diplomatie.gouv.fr (décès à l'étranger), service-public.fr (F911)",
+   "verifie_le": "2026-11",
+   "statut": "verifie"
+  },
+  {
+   "id": "autre-pays",
+   "ecran": "b-autre-pays",
+   "famille": "premieres-heures",
+   "titre": "Les obsèques auront lieu dans un autre pays",
+   "en_clair": "Le laissez-passer mortuaire est l'autorisation de faire sortir le corps de France. C'est la préfecture qui le délivre.",
+   "etapes": [
+    {
+     "texte": "Choisissez des pompes funèbres qui font du transport international : avec votre mandat, elles demandent l'autorisation à la préfecture.",
+     "action": {
+      "libelle": "Trouver des pompes funèbres",
+      "type": "page",
+      "cible": "f-pompes-funebres"
+     }
+    },
+    {
+     "texte": "Elles réunissent les papiers : l'acte de décès, un certificat médical de non-contagion et l'autorisation de fermer le cercueil, donnée par la mairie.",
+     "action": null
+    },
+    {
+     "texte": "Appelez le consulat du pays d'arrivée : certains pays demandent leurs propres papiers ou une traduction.",
+     "action": null
+    },
+    {
+     "texte": "Regardez son contrat obsèques ou son assistance : beaucoup prévoient le retour vers le pays d'origine et le prennent en charge.",
+     "action": {
+      "libelle": "Retrouver ses contrats",
+      "type": "page",
+      "cible": "b-papiers"
+     }
+    }
+   ],
+   "papiers": [
+    "Votre pièce d'identité",
+    "L'acte de décès",
+    "Ses contrats d'assurance"
+   ],
+   "bouton_principal": null,
+   "source": "préfectures (laissez-passer mortuaire), service-public.fr",
+   "verifie_le": "2026-11",
    "statut": "verifie"
   },
   {

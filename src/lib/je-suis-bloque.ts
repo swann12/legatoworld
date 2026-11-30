@@ -25,7 +25,9 @@ export const FAMILIES: Family[] = [
     { to: "maison", title: "Le décès a eu lieu à la maison", sub: "Qui appeler, dans quel ordre" },
     { to: "hopital-deces", title: "À l'hôpital ou en maison de retraite", sub: "Ce que l'établissement fait pour vous" },
     { to: "enquete", title: "Un accident, une mort inexpliquée", sub: "Quand il y a une enquête" },
-    { to: "etranger", title: "Le décès a eu lieu à l'étranger", sub: "Consulat, rapatriement" },
+    { to: "etranger", title: "Le décès a eu lieu à l'étranger", sub: "Consulat, rapatriement du corps" },
+    { to: "autre-pays", title: "Les obsèques auront lieu dans un autre pays", sub: "Faire partir le corps de France" },
+
     { to: "enfant-deces", title: "Le décès d'un enfant", sub: "Vos droits, votre entourage" },
     { to: "suicide", title: "Après un suicide", sub: "Être soutenu, tout de suite" },
   ] },
@@ -74,7 +76,9 @@ const PAGES: Record<string, string> = {
   "b-presence": "/practical/bloque/presence",
   "b-habilitation": "/practical/bloque/habilitation",
   "b-mots-de-passe": "/practical/bloque/mots-de-passe",
+  "b-papiers": "/practical/bloque/papiers",
 };
+
 
 const ACTE = "L'acte de décès";
 const OFFICIAL: Record<string, Omit<Extract<Target, { kind: "official" }>, "kind">> = {
@@ -125,6 +129,8 @@ const HINTS: [RegExp, string][] = [
   [/papier|testament|assurance/i, "papiers"],
   [/facebook|instagram|r[ée]seau|mail/i, "comptes"],
   [/[ée]tranger|consulat|rapatri/i, "etranger"],
+  [/autre pays|pays d'origine|laissez-passer/i, "autre-pays"],
+
   [/suicide/i, "suicide"],
   [/enfant/i, "enfants"],
   [/logement|bail|loyer/i, "logement"],
