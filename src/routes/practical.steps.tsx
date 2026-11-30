@@ -54,7 +54,8 @@ function Steps() {
               <div style={{ opacity: !past && !cur ? 0.7 : 1 }}>
                 <p className="lg-row-title" style={{ color: !past && !cur ? "var(--sp-sub)" : "var(--sp-ink)" }}>{s.title}</p>
                 <p className="lg-row-sub mt-1" style={{ color: "var(--sp-sub)" }}>{s.sub}</p>
-                {cur && <p className="lg-mono mt-2" style={{ color: "var(--sp-accent)" }}>Vous êtes ici</p>}
+                {cur && <p className="lg-mono mt-2" style={{ color: "var(--sp-ink)" }}>Vous êtes ici</p>}
+
               </div>
             </li>
           );

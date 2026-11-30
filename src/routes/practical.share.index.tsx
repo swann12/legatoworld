@@ -65,7 +65,8 @@ function Share() {
                 <span className="lg-row-title block">{r.who}</span>
                 <span className="lg-row-sub mt-1 block" style={{ color: "var(--sp-sub)" }}>{r.sub}</span>
               </span>
-              {done ? <span className="lg-mono" style={{ color: "var(--sp-accent)" }}>Envoyé</span> : <ChevronRight className="size-4" strokeWidth={1.3} />}
+              {done ? <span className="lg-mono" style={{ color: "var(--sp-ink)" }}>Envoyé</span>
+ : <ChevronRight className="size-4" strokeWidth={1.3} />}
             </a>
           );
         })}

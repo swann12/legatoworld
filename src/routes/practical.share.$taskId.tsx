@@ -82,7 +82,8 @@ function Confier() {
                   <span className="lg-row-title block">{p.name}</span>
                   <span className="lg-row-sub mt-1 block" style={{ color: "var(--sp-sub)" }}>{p.rel}</span>
                 </span>
-                {on && <span className="lg-mono" style={{ color: "var(--sp-accent)" }}>Choisie</span>}
+                {on && <span className="lg-mono" style={{ color: "var(--sp-ink)" }}>Choisie</span>}
+
               </button>
             </li>
           );

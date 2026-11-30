@@ -60,8 +60,9 @@ function Annuaire() {
         <section className="mt-6 p-6" style={{ background: "var(--sp-block)" }}>
           <p className="lg-section">Le plus proche —</p>
           <h2 className="lg-ds-title mt-3" style={{ fontFamily: "var(--lg-serif)", fontSize: 25 }}>{first.firstName} {first.lastName}</h2>
-          <p className="mt-3 text-[14px] leading-[1.5]" style={{ color: "var(--sp-sub)" }}>
-            {first.speciality}{first.distance ? ` · ${first.distance}` : ` · ${first.city}`}<br />Prochain rendez-vous : {first.nextSlot}
+          <p className="mt-3 text-[14px] leading-[1.5]">
+            {first.speciality}
+{first.distance ? ` · ${first.distance}` : ` · ${first.city}`}<br />Prochain rendez-vous : {first.nextSlot}
           </p>
           <PrimaryButton space="support" className="mt-5" to={`/resources/${first.category}/${first.id}`}>Voir ses disponibilités</PrimaryButton>
         </section>

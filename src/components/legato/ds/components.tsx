@@ -66,8 +66,10 @@ export function ExperienceButton({ className = "", children, to, onClick, type =
 export function EnClair({ space, className = "", children }: S & { children: ReactNode }) {
   return (
     <div className={`${spaceClass(space)} ${className}`} style={{ background: "var(--lg-linen)", padding: "16px 18px" }}>
-      <p className="lg-mono">En clair</p>
-      <p className="mt-2" style={{ ...serif, fontSize: 19, lineHeight: 1.35, ...ink }}>{children}</p>
+      <p className="lg-mono" style={{ color: "var(--sp-linen-ink, var(--sp-sub))" }}>En clair</p>
+
+      <p className="mt-2" style={{ ...serif, fontSize: 19, lineHeight: 1.35, color: "var(--sp-linen-ink, var(--sp-ink))" }}>{children}</p>
+
     </div>
   );
 }
@@ -216,13 +218,15 @@ export function OptionCard({ space, className = "", label, hint, selected, onCli
   return (
     <button type="button" onClick={onClick} aria-pressed={!!selected}
       className={`${spaceClass(space)} flex w-full items-center gap-[14px] px-4 py-[15px] text-left ${className}`}
-      style={{ ...ink, background: selected ? "var(--sp-select)" : "transparent", border: selected ? "1.5px solid var(--sp-accent)" : "1px solid var(--sp-line-2)" }}>
+      style={{ color: selected ? "var(--sp-select-ink, var(--sp-ink))" : "var(--sp-ink)", background: selected ? "var(--sp-select)" : "transparent", border: selected ? "1.5px solid var(--sp-accent)" : "1px solid var(--sp-line-2)" }}>
+
       <span className="grid size-5 shrink-0 place-items-center rounded-full" style={{ border: "1.5px solid var(--sp-accent)" }}>
         {selected && <span className="size-2.5 rounded-full" style={{ background: "var(--sp-accent)" }} />}
       </span>
       <span className="flex min-w-0 flex-col gap-[3px]">
         <span className="block" style={{ ...serif, fontSize: 20, lineHeight: 1.15 }}>{label}</span>
-        {hint && <span className="block text-[13px]" style={{ ...sans, ...sub }}>{hint}</span>}
+        {hint && <span className="block text-[13px]" style={{ ...sans, color: selected ? "var(--sp-select-ink, var(--sp-sub))" : "var(--sp-sub)" }}>{hint}</span>}
+
       </span>
     </button>
   );

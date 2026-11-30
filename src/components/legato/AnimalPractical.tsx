@@ -45,7 +45,8 @@ export function AnimalPractical() {
 export function AnimalSheet({ back, backLabel, eyebrow, title, children }: { back: string; backLabel: string; eyebrow?: string; title: ReactNode; children: ReactNode }) {
   return (
     <StandardLayout space="practical" back={back} backLabel={backLabel} activeTab="/practical">
-      {eyebrow && <p className="lg-mono pt-[30px]" style={{ color: "var(--sp-accent)" }}>{eyebrow}</p>}
+      {eyebrow && <p className="lg-mono pt-[30px]" style={{ color: "var(--sp-ink)" }}>{eyebrow}</p>}
+
       <PageTitle className={eyebrow ? "mt-4" : "pt-[30px]"}>{title}</PageTitle>
       {children}
     </StandardLayout>

@@ -54,7 +54,8 @@ function TaskDetail() {
 
   return (
     <StandardLayout space="practical" back="/practical" backLabel="Démarches" activeTab="/practical">
-      <p className="lg-mono pt-8" style={{ color: "var(--sp-accent)" }}>{dueLong(d)}</p>
+      <p className="lg-mono pt-8" style={{ color: "var(--sp-ink)" }}>{dueLong(d)}</p>
+
       <PageTitle space="practical" className="mt-4">{d.title[0]}<br /><em>{d.title[1]}</em></PageTitle>
       <Spec space="practical" className="mt-8" items={spec} />
 

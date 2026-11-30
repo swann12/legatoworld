@@ -41,7 +41,8 @@ function Calendrier() {
           const on = shown.includes(i + 1);
           return <button key={i} type="button" role="tab" aria-selected={on} aria-label={MONTHS[i]} onClick={() => setMonth(i + 1)}
             className="grid size-7 place-items-center rounded-full text-[12px]"
-            style={{ background: on ? "var(--sp-accent)" : "transparent", color: on ? "var(--sp-bg)" : busy.has(i + 1) ? "var(--sp-ink)" : "var(--sp-sub)", opacity: busy.has(i + 1) || on ? 1 : 0.5 }}>{l}</button>;
+            style={{ background: on ? "var(--sp-accent)" : "transparent", color: on ? "var(--sp-btn-fg)" : busy.has(i + 1) ? "var(--sp-ink)" : "var(--sp-sub)", opacity: busy.has(i + 1) || on ? 1 : 0.5 }}>{l}</button>;
+
         })}
       </div>
       <p className="lg-mono mt-7">{MONTHS[shown[0] - 1]} et {MONTHS[shown[1] - 1]}</p>

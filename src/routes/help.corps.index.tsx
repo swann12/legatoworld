@@ -36,11 +36,14 @@ function Corps() {
       <PageTitle className="pt-[30px]">Prendre soin<br /><em>de votre corps.</em></PageTitle>
       <div className="mt-6 grid grid-cols-2 gap-[10px]">
         {TILES.map((t) => (
-          <Link key={t.to} to={t.to} className="flex h-[92px] flex-col justify-between px-4 py-[14px]" style={{ background: "var(--lg-linen)", color: "var(--sp-ink)" }}>
-            <span className="lg-mono">{t.n}</span>
+          <Link key={t.to} to={t.to} className="flex h-[92px] flex-col justify-between px-4 py-[14px]" style={{ background: "var(--lg-linen)", color: "var(--sp-linen-ink, var(--sp-ink))" }}>
+
+            <span className="lg-mono" style={{ color: "inherit" }}>{t.n}</span>
+
             <span className="flex flex-col gap-[2px]">
               <span style={{ fontFamily: "var(--lg-serif)", fontSize: 21, lineHeight: 1.1 }}>{t.title}</span>
-              <span className="text-[12px]" style={{ color: "var(--sp-sub)" }}>{t.sub}</span>
+              <span className="text-[12px]" style={{ color: "inherit" }}>{t.sub}</span>
+
             </span>
           </Link>
         ))}

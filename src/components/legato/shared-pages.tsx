@@ -137,7 +137,8 @@ export function DocumentView({ id }: { id: string }) {
         <>
           <PageTitle space="practical" className="pt-8">{doc.name}.</PageTitle>
           <p className={`${mono} mt-3`}>{cat} · rangé{doc.at ? ` le ${new Date(doc.at).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : ""}</p>
-          <div className="mt-6 flex h-64 items-center justify-center p-6 text-center text-[14px] leading-[1.55]" style={{ background: "var(--sp-block)", ...sub }}>
+          <div className="mt-6 flex h-64 items-center justify-center p-6 text-center text-[14px] leading-[1.55]" style={{ background: "var(--sp-block)", color: "var(--sp-block-ink)" }}>
+
             Le fichier sera lisible ici quand il sera joint.
           </div>
           <div className="mt-6 flex flex-col gap-3">

@@ -70,7 +70,8 @@ function Fiche() {
               const on = sel?.iso === s.iso;
               return (
                 <button key={s.iso} type="button" onClick={() => setSel(s)} aria-pressed={on} className="h-10 min-w-[80px] rounded-full px-4 text-[14px]"
-                  style={{ background: on ? "var(--sp-btn-bg)" : "transparent", border: on ? "1.5px solid var(--sp-ink)" : "1px solid var(--sp-line-2)", color: "var(--sp-ink)" }}>
+                  style={{ background: on ? "var(--sp-btn-bg)" : "transparent", border: on ? "1.5px solid var(--sp-btn-fg)" : "1px solid var(--sp-line-2)", color: on ? "var(--sp-btn-fg)" : "var(--sp-ink)" }}>
+
                   {s.hour}
                 </button>
               );

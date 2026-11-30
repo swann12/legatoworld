@@ -15,7 +15,8 @@ export function FuneralProviders() {
         <span className="shrink-0 text-right"><span className="lg-provider-price block">{p.price}</span><span className="lg-mono mt-2 block">Devis</span></span>
       </Link>)}
     </div>
-    <div className="mt-5 bg-lg-linen px-5 py-4 text-[14px] leading-[1.55]">Crémation simple à Marseille : <span className="text-lg-coral-text">3 200 € en moyenne.</span></div>
+    <div className="mt-[34px] bg-lg-linen px-5 py-4 text-[14px] leading-[1.55]">Crémation simple à Marseille : <span style={{ color: "var(--lg-deep)" }}>3 200 € en moyenne.</span></div>
+
     <p className="lg-row-sub mt-5">Exemples de la maquette : coordonnées, distances et tarifs non vérifiés.</p>
   </StandardLayout>;
 }

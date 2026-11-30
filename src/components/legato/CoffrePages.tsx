@@ -138,18 +138,22 @@ export function CoffreDocument({ id }: { id: string }) {
       <PageTitle size={32} className="pt-6">{t1}{rest.length ? " " : ""}<br /><em>{rest.join(" ")}.</em></PageTitle>
       {isCodes ? (
         <label className="mt-5 block p-4" style={{ background: "var(--sp-block)" }}>
-          <span className="lg-mono" style={sub}>L'endroit, jamais les codes</span>
+          <span className="lg-mono">L'endroit, jamais les codes</span>
+
           <input value={f.where ?? ""} onChange={(e) => setF({ ...f, where: e.target.value })} placeholder="dans le tiroir du bureau"
-            className="mt-2 w-full bg-transparent text-[16px] outline-none" style={{ ...serif, color: "var(--sp-ink)" }} />
+            className="mt-2 w-full bg-transparent text-[16px] outline-none placeholder:text-current placeholder:opacity-70" style={{ ...serif, color: "var(--sp-block-ink)" }} />
+
         </label>
       ) : (
         <button type="button" onClick={() => file.current?.click()} className="mt-5 flex w-full items-center gap-[14px] p-4 text-left" style={{ background: "var(--sp-block)" }}>
-          <span className="flex h-14 w-11 shrink-0 items-center justify-center" style={{ background: "var(--sp-bg)" }}>
+          <span className="flex h-14 w-11 shrink-0 items-center justify-center" style={{ background: "var(--sp-bg)", color: "var(--sp-ink)" }}>
+
             {f.fileName ? <FileText className="size-5" strokeWidth={1.2} /> : <Upload className="size-5" strokeWidth={1.2} />}
           </span>
           <span className="flex flex-col gap-[3px]">
             <span className="text-[14px]">{f.fileName ?? "Choisir le fichier"}</span>
-            <span className="text-[12px]" style={sub}>{f.fileName ? `déposé le ${frDay(f.at || new Date().toISOString())}` : "photo ou PDF"}</span>
+            <span className="text-[12px]" style={{ opacity: 0.85 }}>{f.fileName ? `déposé le ${frDay(f.at || new Date().toISOString())}` : "photo ou PDF"}</span>
+
           </span>
           <input ref={file} type="file" accept="image/*,application/pdf" hidden onChange={(e) => { const x = e.target.files?.[0]; if (x) setF({ ...f, fileName: x.name }); }} />
         </button>
@@ -249,7 +253,8 @@ export function CoffreTransmission() {
         {steps.map(([t, s], i) => (
           <li key={t} className="relative flex gap-4 pb-5">
             {i < steps.length - 1 && <span aria-hidden className="absolute left-[13.5px] top-7 bottom-0 w-px" style={{ background: "var(--sp-line-2)" }} />}
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full text-[15px]" style={{ ...serif, background: "var(--sp-block)" }}>{i + 1}</span>
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-full text-[15px]" style={{ ...serif, background: "var(--sp-block)", color: "var(--sp-block-ink)" }}>{i + 1}</span>
+
             <span><span className="block" style={{ ...serif, fontSize: 18, lineHeight: 1.25 }}>{t}</span><span className="mt-1 block text-[12.5px] leading-[1.45]" style={sub}>{s}</span></span>
           </li>
         ))}

@@ -116,7 +116,8 @@ function CareGarden() {
                       touched === s.id || s.id === activeId
                         ? "var(--sp-accent)"
                         : "color-mix(in oklab, var(--sp-bg) 78%, transparent)",
-                    color: touched === s.id || s.id === activeId ? "var(--sp-bg)" : "var(--sp-accent)",
+                    color: touched === s.id || s.id === activeId ? "var(--sp-btn-fg)" : "var(--sp-accent)",
+
                   }}
                 >
                   {i + 1}

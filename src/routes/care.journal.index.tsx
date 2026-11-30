@@ -58,7 +58,8 @@ function Journal() {
         <p className="lg-section">Si les mots ne viennent pas —</p>
         {["Ce matin, je…", "Ce qui me manque le plus…"].map((a, i) => (
           <Link key={a} to="/care/journal" search={{ ecrire: "journal", amorce: a }}
-            className="block py-4 italic" style={{ fontFamily: "var(--lg-serif)", fontSize: 22, borderBottom: i === 0 ? "1px solid var(--sp-line)" : "none" }}>
+            className="block py-4 italic" style={{ fontFamily: "var(--lg-serif)", fontSize: 22, borderBottom: i === 0 ? "1px solid rgba(73, 108, 144, 0.25)" : "none" }}>
+
             {a}
           </Link>
         ))}

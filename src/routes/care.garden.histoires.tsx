@@ -22,7 +22,8 @@ function Histoires() {
       <div className="mt-7 p-6" style={{ background: "var(--sp-block)" }}>
         <SectionLabel>Question du jour</SectionLabel>
         <p className="lg-title mt-3" style={{ fontSize: 24 }}>{q}</p>
-        <p className="mt-1 text-[13px]" style={{ color: "var(--sp-sub)" }}>Cinq minutes suffisent</p>
+        <p className="mt-1 text-[13px]" style={{ opacity: 0.8 }}>Cinq minutes suffisent</p>
+
         <div className="mt-5"><VoiceRecorder zone="histoire" title={q} /></div>
       </div>
       <div className="mt-6">
