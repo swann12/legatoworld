@@ -45,7 +45,7 @@ export function MessagePret({ destinataires, texte }: { destinataires: string[];
       <p className={`${mono} mt-6`}>À</p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {destinataires.map((d) => (
-          <span key={d} className="rounded-full px-4 py-2 text-[14px]" style={{ background: "var(--sp-block)" }}>{d}</span>
+          <span key={d} className="rounded-full px-4 py-2 text-[14px]" style={{ background: "var(--sp-block)", color: "var(--sp-block-ink)" }}>{d}</span>
         ))}
         <button type="button" onClick={() => show("Le choix des contacts arrive avec l'envoi réel.")}
           className="rounded-full px-4 py-2 text-[14px]" style={{ border: "1px solid var(--sp-line-2)" }}>
@@ -58,7 +58,7 @@ export function MessagePret({ destinataires, texte }: { destinataires: string[];
         onChange={(e) => setBody(e.target.value)}
         rows={5}
         className="mt-6 w-full resize-none p-5 text-[15px] leading-[1.55] outline-none"
-        style={{ ...serif, background: "var(--sp-block)", color: "var(--sp-ink)" }}
+        style={{ ...serif, background: "transparent", color: "var(--lg-deep)", border: "1px dotted var(--lg-deep)" }}
       />
       <p className="mt-2 text-[13px]" style={sub}>Vous pouvez tout modifier avant d'envoyer.</p>
       <div className="mt-5 flex gap-2">

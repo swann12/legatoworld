@@ -19,7 +19,7 @@ export const Route = createFileRoute("/space/settings/")({
   head: () => ({
     meta: [
       { title: "Réglages de l'espace — Legato" },
-      { name: "description", content: "Ce que l'espace contient et votre rythme : mode nuit, proposition du matin." },
+      { name: "description", content: "Ce que l'espace contient et votre rythme : la proposition du matin." },
       { property: "og:title", content: "Réglages de l'espace — Legato" },
       { property: "og:description", content: "Choisir ce que l'espace contient et à quel rythme." },
       { property: "og:type", content: "website" },
@@ -75,7 +75,6 @@ function Settings() {
         )}
       </>}
       <SectionLabel className="mt-6">Votre rythme</SectionLabel>
-      <ToggleRow title="Le mode nuit" subtitle="Après 21 h, seulement du repos" checked={p.nuit} onChange={set("nuit")} />
       <ToggleRow title="La proposition du matin" subtitle="Chaque jour à 9 h" checked={p.matin} onChange={set("matin")} last />
       {space && kind === "malade" && <>
         <SectionLabel className="mt-6">Si elle est décédée</SectionLabel>

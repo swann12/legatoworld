@@ -49,3 +49,29 @@
 .garden-d5 .gd-card > a:last-child{margin-top:18px}
 .garden-d5 .gd-section{margin-top:52px;margin-bottom:2px}
 
+
+/* Aperçu du livre (refonte) : scène rose, livre carré au centre, pagination ronde */
+.garden-d5 .gd-book{position:relative;margin-top:30px;height:320px;display:flex;align-items:center;justify-content:center;background:var(--lg-blush);color:var(--lg-bordeaux)}
+.garden-d5 .gd-book-cover{width:212px;height:212px;box-sizing:border-box;padding:22px 22px 20px 30px;display:flex;flex-direction:column;justify-content:space-between;background:var(--lg-bordeaux);color:var(--lg-blush);box-shadow:0 22px 36px -16px rgba(69,21,47,.55),inset 7px 0 0 rgba(0,0,0,.18)}
+.garden-d5 .gd-book-mono{font-family:var(--lg-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.8}
+.garden-d5 .gd-book-who{display:flex;flex-direction:column;gap:6px}
+.garden-d5 .gd-book-name{font-family:var(--lg-serif);font-style:italic;font-size:34px;line-height:1;overflow-wrap:anywhere}
+.garden-d5 .gd-book-spread{display:grid;grid-template-columns:1fr 1fr;width:296px;height:148px;background:var(--lg-cream);box-shadow:0 22px 36px -16px rgba(69,21,47,.45)}
+.garden-d5 .gd-book-page{min-width:0;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.garden-d5 .gd-book-page:first-child{border-right:1px solid rgba(69,21,47,.12)}
+.garden-d5 .gd-book-page:has(img){padding:0}
+.garden-d5 .gd-book-page img{width:100%;height:100%;object-fit:cover}
+.garden-d5 .gd-book-title{font-family:var(--lg-serif);font-size:19px;line-height:1.15;overflow-wrap:anywhere}
+.garden-d5 .gd-book-quote{font-family:var(--lg-serif);font-style:italic;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.garden-d5 .gd-book-date{margin-top:8px;font-family:var(--lg-mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;opacity:.7}
+.garden-d5 .gd-book-cap{position:absolute;bottom:14px;font-family:var(--lg-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--lg-bordeaux)}
+.garden-d5 .gd-book-cap-l{left:16px}
+.garden-d5 .gd-book-cap-r{right:16px}
+.garden-d5 .gd-book-pager{margin-top:18px;display:flex;align-items:center;justify-content:space-between}
+.garden-d5 .gd-book-pager button{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(69,21,47,.25);border-radius:22px;background:transparent;color:var(--lg-bordeaux)}
+.garden-d5 .gd-book-pager button:disabled{opacity:.4}
+.garden-d5 .gd-book-dots{display:flex;gap:6px;align-items:center}
+.garden-d5 .gd-book-dots span{width:6px;height:6px;border-radius:3px;background:rgba(69,21,47,.25)}
+.garden-d5 .gd-book-dots span.on{width:18px;background:var(--lg-bordeaux)}
+.garden-d5 .gd-book-label{margin-top:44px;margin-bottom:12px}
+.garden-d5 .gd-book-actions{margin-top:30px;gap:22px}

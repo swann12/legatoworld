@@ -280,12 +280,12 @@ export function CoffreAlerte() {
           <Link to="/practical/coffre" className="flex min-h-11 items-center gap-2">Fermer <X className="size-4" strokeWidth={1.4} /></Link>
         </div>
         <h1 className="pt-10" style={{ ...serif, fontSize: 34, lineHeight: 1.1 }}>{who} a demandé<br /><em>vos documents.</em></h1>
-        <p className="mt-3 max-w-[310px] text-[14px] leading-[1.55]">Si c'est une erreur, vous pouvez tout arrêter. Sans réponse de votre part, ils lui seront transmis le {until}.</p>
+        <p className="mt-3 max-w-[310px] text-[14px] leading-[1.55]">Si c'est une erreur, vous pouvez tout arrêter.<br />Sans réponse de votre part, ils lui seront transmis le {until}.</p>
         <div className="flex-1" />
         <div className="flex flex-col items-center gap-4">
           <button type="button" onClick={() => { updateCoffre(() => ({ stoppedAt: new Date().toISOString() })); nav({ to: "/practical/coffre" }); }}
             className="lg-coffre-alerte-btn h-[52px] w-full rounded-full text-[15px]">Arrêter la transmission</button>
-          <Link to="/practical/coffre" className="lg-coffre-alerte-link text-[13.5px] underline underline-offset-4">Je préviens {who} moi-même</Link>
+          <Link to="/practical/coffre" className="lg-coffre-alerte-link text-[13.5px] underline underline-offset-4">Je préviens {who === "Votre proche" ? "votre proche" : who} moi-même</Link>
         </div>
       </div>
     </div>
