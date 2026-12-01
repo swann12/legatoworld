@@ -14,6 +14,13 @@ export async function playWellbeing(id:string,minutes?:number,mix?:Mix){
  // A persistent native element reads the prepared file; rendering uses an offline context.
  if(!audio){audio=new Audio();audio.preload='auto';audio.addEventListener('timeupdate',()=>{if(audio)update({elapsed:audio.currentTime});});audio.addEventListener('ended',()=>update({playing:false,elapsed:state.duration}));audio.addEventListener('pause',()=>update({playing:false}));audio.addEventListener('play',()=>update({playing:true}));audio.addEventListener('error',()=>update({playing:false,loading:false,error:'Le son ne peut pas être lu. Réessayez.'}));}
  try {
+ if(duration===0&&id!=='mix'&&selected){
+ if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;
+ audio.src=selected.url;audio.loop=true;audio.volume=1;await audio.play();if(token!==generation)return;
+ prefs.last=id;prefs.counts[id]=(prefs.counts[id]??0)+1;writeSoundPrefs(prefs);update({loading:false,playing:true});
+ if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:selected.title,artist:'Legato'});navigator.mediaSession.setActionHandler('play',()=>{void resumeWellbeing();});navigator.mediaSession.setActionHandler('pause',pauseWellbeing);navigator.mediaSession.setActionHandler('stop',stopWellbeing);}
+ return;
+ }
  const rate=8000;const context=new OfflineAudioContext(1,Math.max(1,Math.ceil((duration||60)*rate)),rate);
  const levels=id==='mix'?(mix??prefs.savedMix??prefs.mix):{[id]:80};
  const total=Math.max(100,Object.values(levels).reduce((a,b)=>a+b,0));

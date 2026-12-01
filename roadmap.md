@@ -1,5 +1,9 @@
 # Reprise UX/UI Legato
 
+## Remplacement des sons — 1er décembre
+- [x] Rallonger et remplacer la pluie, la mer, la forêt, le bruit blanc et le crépitement par les fichiers fournis ; conserver le nom « Bruit blanc doux ».
+- [x] Vérifier la lecture des cinq ambiances, dont le bruit blanc toute la nuit ; six tests passent.
+
 ## Régression des quatre parcours — priorité 22 octobre
 - [x] Corriger l’affichage prématuré deuil, conserver le type et les réponses animal/malade ; quatre parcours complets, émotions puis cinq onglets et rechargement vérifiés ; quatre tests de régression passent.
 - [x] Mémoire / Souvenirs / Transmettre ouvrent Space pour les quatre parcours ; alias mémoire et carte photos animal corrigés ; parcelles conservées.

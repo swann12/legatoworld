@@ -5,3 +5,4 @@ test('baisse sur les deux dernières minutes',()=>{expect(FADE_SECONDS).toBe(120
 test('toute la nuit sans fin ni baisse imposée',()=>expect(endingGain(72000,0,true)).toBe(1));
 test('niveaux indépendants de la maquette',()=>expect(DEFAULT_MIX).toEqual({rain:70,sea:30,piano:15,fire:0}));
 test('durées des quatre voix',()=>expect(['breath','anxiety','body','sleep'].map(id=>findSound(id)?.minutes)).toEqual([3,5,10,15]));
+test('durées des cinq ambiances remplacées',()=>expect(['rain','sea','forest','white','fire'].map(id=>findSound(id)?.minutes)).toEqual([45,30,20,0,30]));
